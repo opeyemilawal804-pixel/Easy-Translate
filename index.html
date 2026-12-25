@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TalkBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>TalkBridge</h1>
+  <p>Translate between languages from around the world.</p>
+  <div class="grid">
+    <section>
+      <label for="from">From</label>
+      <select id="from"></select>
+      <textarea id="text" rows="6" maxlength="450" aria-label="Text to translate" placeholder="Type here"></textarea>
+    </section>
+    <section>
+      <label for="to">To</label>
+      <select id="to"></select>
+      <p id="out" aria-live="polite"></p>
+    </section>
+  </div>
+  <div class="row">
+    <button id="go">Translate</button>
+    <button id="swap">Swap languages</button>
+    <button id="copy">Copy</button>
+    <button id="listen">Listen</button>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
