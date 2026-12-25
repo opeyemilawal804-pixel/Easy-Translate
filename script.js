@@ -36,3 +36,14 @@ $("listen").onclick = () => {
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 };
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = () => {
+  if (!Recognition) return $("out").textContent = "Voice input is not supported in this browser.";
+  const r = new Recognition();
+  r.lang = $("from").value;
+  r.onstart = () => $("mic").textContent = "Listening...";
+  r.onresult = e => { $("text").value = e.results[0][0].transcript; $("go").click(); };
+  r.onerror = e => $("out").textContent = "Voice error: " + e.error;
+  r.onend = () => $("mic").textContent = "Speak";
+  r.start();
+};
